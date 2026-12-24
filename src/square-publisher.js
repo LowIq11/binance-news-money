@@ -4,7 +4,7 @@ export function prepareSquarePost(env, text) {
   return {
     mode: "shadow",
     submitted: false,
-    credentialConfigured: typeof env.BINANCE_SQUARE_API_KEY === "string" && !!env.BINANCE_SQUARE_API_KEY.trim(),
+    credentialConfigured: typeof env.BINANCEsk === "string" && !!env.BINANCEsk.trim(),
     draft: text.trim()
   };
 }

@@ -9,5 +9,13 @@
   },
   "vars": {
     "PUBLISH_ENABLED": "false"
-  }
+  },
+  "observability": {
+    "logs": {
+      "enabled": true,
+      "invocation_logs": true,
+      "persist": true
+    }
+  },
+  "workers_dev": true
 }

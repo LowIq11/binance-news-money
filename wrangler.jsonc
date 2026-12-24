@@ -17,5 +17,12 @@
       "persist": true
     }
   },
-  "workers_dev": true
+  "workers_dev": true,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "bnm-db",
+      "database_id": "8d2b02a1-3f92-491e-8998-8c2459cac651"
+    }
+  ]
 }

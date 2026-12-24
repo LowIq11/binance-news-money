@@ -1,3 +1,4 @@
+import { squarePublisherStatus } from "./square-publisher.js";
 async function json(url, options={}) {
   const r=await fetch(url,{...options,signal:AbortSignal.timeout(12000)});
   if(!r.ok) throw new Error("HTTP "+r.status);
@@ -33,8 +34,8 @@ export default {
     try {
       await env.DB.prepare("SELECT 1").first();
       const latest=await env.DB.prepare("SELECT symbol,MAX(observed_at) AS latest_at FROM market_snapshots GROUP BY symbol").all();
-      return Response.json({project:"BNM",version:"0.0.6",mode:"shadow",publishing:false,database:"connected",market:latest.results});
-    } catch {return Response.json({project:"BNM",version:"0.0.6",publishing:false,database:"unavailable"},{status:503});}
+      return Response.json({project:"BNM",version:"0.0.7",mode:"shadow",publishing:false,database:"connected",market:latest.results,square:squarePublisherStatus(env)});
+    } catch {return Response.json({project:"BNM",version:"0.0.7",publishing:false,database:"unavailable"},{status:503});}
   },
   async scheduled(controller,env){
     const at=new Date(controller.scheduledTime).toISOString();
